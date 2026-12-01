@@ -2,9 +2,16 @@ name: Semantic release
 
 # Releases are tags (vX.Y.Z, plus the major tag vX that is moved along) and GitHub releases, created by the
 # shared release workflow. Tasks are not published to PyPI: core clones them from GitHub.
+#
+# The schedule exists for Dependabot: its PRs are merged with GITHUB_TOKEN (dependabot-auto-merge.yml), which does
+# not trigger the push below, so a fix(deps) commit is released by the next daily run. Without an unreleased fix or
+# feat on main, semantic-release does nothing. workflow_dispatch: run a release by hand (from main).
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
 
 # Never cancel a release mid-flight: a half-run that has tagged but not yet
 # moved the major tag would need cleaning up by hand.

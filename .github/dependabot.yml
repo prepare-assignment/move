@@ -13,9 +13,15 @@ updates:
     # reported and yanked first
     cooldown:
       default-days: 7
-    # PR titles must follow Conventional Commits (checked by pr-title.yml)
+    # Also raise the minimum version in pyproject.toml, not just the locked one: neither the package on PyPI nor
+    # core's install of a task (pip install .) uses uv.lock, so only a raised minimum reaches the users
+    versioning-strategy: "increase"
+    # PR titles must follow Conventional Commits (checked by pr-title.yml). Updating a dependency the code runs
+    # with is a fix, which cuts a patch release (the daily run of the release workflow, as Dependabot's merges
+    # don't trigger it); updating a development dependency (the test group) is a build change, no release.
     commit-message:
-      prefix: "build"
+      prefix: "fix"
+      prefix-development: "build"
       include: "scope"
     groups:
       python-dependencies:
