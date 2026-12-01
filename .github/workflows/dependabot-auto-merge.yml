@@ -1,0 +1,16 @@
+name: Dependabot auto-merge
+
+# Approves Dependabot's minor and patch updates and enables auto-merge on them, see the shared workflow.
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: prepare-assignment/actions-ci/.github/workflows/dependabot-auto-merge.yml@main
+    permissions:
+      contents: write # enable auto-merge
+      pull-requests: write # approve the pull request
