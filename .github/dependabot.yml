@@ -1,9 +1,18 @@
 version: 2
+# Minor and patch updates are grouped and merged automatically once the required checks pass
+# (dependabot-auto-merge.yml); major updates get a pull request of their own, to merge by hand.
+# The two ecosystems run on different days: the rulesets require a branch to be up to date, and Dependabot does
+# not rebase a pull request that is only behind (if one gets stuck anyway, comment "@dependabot rebase").
 updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+    # Only propose releases that are at least a week old, so a compromised or broken release has time to be
+    # reported and yanked first
+    cooldown:
+      default-days: 7
     # PR titles must follow Conventional Commits (checked by pr-title.yml)
     commit-message:
       prefix: "build"
@@ -12,10 +21,16 @@ updates:
       python-dependencies:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "wednesday"
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "ci"
       include: "scope"
@@ -23,3 +38,6 @@ updates:
       github-actions:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
